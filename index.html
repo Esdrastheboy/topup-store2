@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1266e8">
+<title>TOPUP-STORE | Recharge de jeux</title>
+<style>
+:root{--blue:#1769e8;--blue2:#0d4fbd;--pale:#eaf2ff;--ink:#12213b;--muted:#71809a;--line:#e2eaf5;--bg:#f5f8fd;--white:#fff;--green:#159b68;--shadow:0 12px 35px #1d4d8910}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer} .hidden{display:none!important}
+.wrap{width:min(1160px,92%);margin:auto}
+header{height:72px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-weight:950;font-size:22px;letter-spacing:-.8px;color:var(--blue)}.logo span{color:#132744}
+.navlinks{display:flex;gap:24px}.navlinks a{color:#53647e;text-decoration:none;font-size:14px;font-weight:650}
+.navright{display:flex;align-items:center;gap:9px}.btn{background:var(--blue);color:#fff;border:0;border-radius:11px;padding:12px 17px;font-weight:800;box-shadow:0 7px 18px #1769e826}.btn:hover{background:var(--blue2)}.btn.light{background:#edf4ff;color:var(--blue);box-shadow:none}.btn.line{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.sm{padding:9px 12px;font-size:13px}
+.hero{margin:28px auto 24px;background:linear-gradient(115deg,#0e58ca,#2c85f2);color:white;border-radius:24px;padding:42px 5%;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:25px;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border:55px solid #ffffff16;border-radius:50%;right:-70px;top:-150px}
+.kicker{font-size:12px;letter-spacing:1.8px;font-weight:900;text-transform:uppercase;color:#dbeaff}
+.hero h1{font-size:clamp(34px,5vw,55px);line-height:1.04;letter-spacing:-2px;margin:13px 0}.hero p{color:#e5efff;line-height:1.65;max-width:560px}
+.hero-art{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}.bubble{width:104px;height:104px;border-radius:25px;background:#fff;color:#1769e8;display:grid;place-items:center;font-size:48px;box-shadow:0 20px 45px #093b8c55;transform:rotate(-7deg)}.bubble:nth-child(2){transform:translateY(-25px) rotate(7deg)}.bubble:nth-child(3){transform:rotate(8deg)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0 34px}.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:15px;text-align:center;color:var(--muted);font-size:12px}.stat b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:34px 0 16px}.section-head h2{font-size:25px;margin:0;letter-spacing:-.6px}.section-head p{color:var(--muted);font-size:13px;margin:6px 0 0}
+.toolbar{display:flex;gap:10px;margin-bottom:17px}.search{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#fff;outline:0}.search:focus,.field:focus{border-color:#75a8f5;box-shadow:0 0 0 3px #1769e812}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.game{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;text-align:left;box-shadow:var(--shadow);transition:.18s}.game:hover{transform:translateY(-3px);border-color:#9fc2fa}.game-logo{height:112px;border-radius:13px;display:grid;place-items:center;font-size:48px;background:linear-gradient(145deg,#eaf2ff,#f7faff);margin-bottom:13px}.game h3{font-size:15px;margin:0 0 5px}.game p{font-size:12px;color:var(--muted);margin:0 0 13px}.game .btn{width:100%;padding:10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:38px 0}.step{background:white;border:1px solid var(--line);border-radius:15px;padding:18px}.step b{display:block;margin:8px 0}.step p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+footer{background:white;border-top:1px solid var(--line);padding:27px 0;color:var(--muted);font-size:12px;margin-top:45px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.auth-screen{position:fixed;inset:0;z-index:30;background:linear-gradient(135deg,#eaf2ff,#f8fbff 60%,#dceaff);display:grid;place-items:center;padding:18px;overflow:auto}
+.auth-card{width:min(430px,100%);background:white;border:1px solid #dce7f7;border-radius:22px;padding:27px;box-shadow:0 25px 75px #164c961c}
+.auth-logo{text-align:center;font-size:25px;font-weight:950;color:var(--blue);letter-spacing:-1px}.auth-card h1{text-align:center;font-size:23px;margin:22px 0 7px}.auth-card .sub{text-align:center;color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 18px}
+.field{width:100%;border:1px solid var(--line);background:#fbfdff;padding:13px 14px;border-radius:11px;margin:6px 0 10px;outline:0;color:var(--ink)}
+.auth-card .btn{width:100%;margin-top:9px}.auth-switch{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}.linkbtn{border:0;background:none;color:var(--blue);font-weight:850;padding:3px}.hint{font-size:11px;line-height:1.5;color:#8996aa;margin-top:17px}.error{color:#c33154;font-size:12px;min-height:17px}
+.modal-bg{position:fixed;inset:0;z-index:20;background:#14243c66;display:grid;place-items:center;padding:15px;overflow:auto}
+.modal{width:min(500px,100%);background:white;border-radius:20px;padding:23px;box-shadow:0 20px 65px #102c5555;max-height:92vh;overflow:auto}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.modal-head h2{font-size:21px;margin:0}.close{width:35px;height:35px;border:0;border-radius:10px;background:#eff4fb;color:#233b5d;font-size:22px}
+.selected-game{display:flex;align-items:center;gap:12px;background:#f1f6ff;padding:12px;border-radius:13px;margin:17px 0}.selected-game .gicon{font-size:35px}.selected-game b{display:block}.selected-game small{color:var(--muted)}
+.label{display:block;font-size:12px;font-weight:800;color:#4c5e79;margin:13px 0 5px}
+select.field{appearance:auto}.pricebox{background:#f0f6ff;border:1px solid #d9e8ff;border-radius:13px;padding:14px;margin:14px 0;display:flex;justify-content:space-between;align-items:center}.pricebox small{display:block;color:var(--muted);font-size:11px}.pricebox strong{font-size:21px;color:var(--blue)}
+.cart-pill{font-size:11px;background:#eaf2ff;color:var(--blue);padding:5px 9px;border-radius:20px;font-weight:850}
+#cartList{margin:15px 0}.cartrow{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:13px}.total{display:flex;justify-content:space-between;font-size:18px;font-weight:900;padding:12px 0}
+.chat-launch{position:fixed;right:20px;bottom:20px;z-index:15;width:58px;height:58px;border-radius:50%;font-size:25px;box-shadow:0 10px 30px #1769e855}
+.chatbox{position:fixed;right:20px;bottom:90px;z-index:16;width:min(350px,calc(100% - 30px));height:430px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 55px #183a6a33;display:flex;flex-direction:column;overflow:hidden}
+.chathead{background:var(--blue);color:white;padding:15px;font-weight:850;display:flex;justify-content:space-between}.chatbody{padding:13px;overflow:auto;flex:1;background:#f7faff}.msg{max-width:88%;padding:10px 12px;border-radius:13px;margin:7px 0;font-size:12px;line-height:1.5;background:white;border:1px solid var(--line)}.msg.me{margin-left:auto;background:#e6f0ff;border-color:#d6e6ff}.chatinput{display:flex;padding:10px;border-top:1px solid var(--line);gap:7px}.chatinput input{margin:0;min-width:0}.chatinput button{padding:0 13px}
+@media(max-width:850px){.games{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{display:none}.navlinks{display:none}}
+@media(max-width:480px){header{height:63px}.logo{font-size:19px}.navright .btn{padding:9px 10px;font-size:12px}.hero{padding:30px 23px}.stats{gap:7px}.stat{padding:11px 5px}.games{gap:10px}.game{padding:11px}.game-logo{height:90px}.section-head h2{font-size:21px}.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ECRAN D'ACCUEIL : connexion d'abord, inscription en bas -->
+<div class="auth-screen" id="authScreen">
+ <div class="auth-card">
+  <div class="auth-logo">TOPUP-STORE</div>
+  <h1 id="authTitle">Connecte-toi</h1>
+  <p class="sub" id="authSub">Connecte-toi pour accéder aux recharges et aux offres de la boutique.</p>
+  <form id="authForm">
+   <input class="field hidden" id="fullName" placeholder="Nom" autocomplete="name">
+   <input class="field" id="email" type="email" placeholder="Adresse e-mail" autocomplete="email" required>
+   <input class="field" id="password" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
+   <button class="btn" id="authSubmit" type="submit">Connexion</button>
+  </form>
+  <div class="error" id="authError"></div>
+  <div class="auth-switch" id="authSwitch">Pas encore de compte ? <button class="linkbtn" type="button" onclick="setAuthMode('register')">Inscription</button></div>
+  <p class="hint">Connexion locale de démonstration uniquement. Les vrais comptes clients nécessitent une authentification sécurisée côté serveur.</p>
+ </div>
+</div>
+
+<header>
+ <div class="wrap nav">
+  <div class="logo">TOPUP-STORE</div>
+  <nav class="navlinks"><a href="#market">Boutique</a><a href="#how">Comment ça marche</a></nav>
+  <div class="navright"><span id="userLabel" style="font-size:12px;color:#62738c"></span><button class="btn line sm" onclick="openCart()">Panier <span id="cartCount" class="cart-pill">0</span></button><button class="btn light sm" onclick="logout()">Quitter</button></div>
+ </div>
+</header>
+
+<div id="market">
+ <div class="wrap">
+  <section class="hero">
+   <div><div class="kicker">Recharge digitale · simple · rapide</div><h1>Le jeu continue.<br>Ton top-up aussi.</h1><p>Choisis ton jeu, indique ton identifiant joueur, sélectionne ton pack et vérifie le montant avant de préparer ta commande.</p><button class="btn" style="background:white;color:#125ac7;box-shadow:none" onclick="document.getElementById('gamesTitle').scrollIntoView({behavior:'smooth'})">Voir les jeux ↓</button></div>
+   <div class="hero-art"><div class="bubble">💎</div><div class="bubble">🎮</div><div class="bubble">⚡</div></div>
+  </section>
+  <div class="stats"><div class="stat"><b>🎮 Jeux populaires</b>Catalogue à découvrir</div><div class="stat"><b>🔐 Parcours clair</b>Vérification avant commande</div><div class="stat"><b>💬 Assistance</b>Robot FAQ de démonstration</div></div>
+
+  <section id="market">
+   <div class="section-head"><div><h2 id="gamesTitle">Choisis ton jeu</h2><p>Sélectionne un jeu pour afficher les packs disponibles.</p></div></div>
+   <div class="toolbar"><input class="search" id="gameSearch" placeholder="Rechercher un jeu..." oninput="renderGames()"></div>
+   <p id="catalogStatus" style="color:#71809a;font-size:13px;margin:0 0 14px">Chargement du catalogue Flexshop…</p>
+   <div class="games" id="gamesGrid"></div>
+  </section>
+
+  <section class="steps" id="how">
+   <div class="step">① <b>Choisis ton jeu</b><p>Ouvre la fiche du jeu que tu veux recharger.</p></div>
+   <div class="step">② <b>Entre ton identifiant</b><p>Renseigne l'ID joueur et sélectionne un pack disponible.</p></div>
+   <div class="step">③ <b>Vérifie le récapitulatif</b><p>Le paiement doit être confirmé par un prestataire avant toute commande fournisseur.</p></div>
+  </section>
+ </div>
+</div>
+
+<footer><div class="wrap foot"><b style="color:#1769e8">TOPUP-STORE</b><span>© 2026 TOPUP-STORE · Catalogue fournisseur · Paiements non activés</span></div></footer>
+
+<!-- Fiche d'un jeu -->
+<div class="modal-bg hidden" id="gameModal">
+ <div class="modal">
+  <div class="modal-head"><h2 id="modalTitle">Recharge</h2><button class="close" onclick="closeGame()">×</button></div>
+  <div class="selected-game"><span class="gicon" id="modalIcon">🎮</span><div><b id="modalGameName"></b><small>Recharge de jeu</small></div></div>
+  <label class="label" for="playerId">ID du joueur</label>
+  <input class="field" id="playerId" placeholder="Entre ton ID joueur">
+  <label class="label" for="serverId" id="serverLabel">Serveur / Région (si nécessaire)</label>
+  <input class="field" id="serverId" placeholder="Ex. : serveur (si requis)">
+  <label class="label" for="packSelect">Choisis la quantité / le pack</label>
+  <select class="field" id="packSelect" onchange="updatePackPrice()"></select>
+  <div class="pricebox"><div><b>Prix client</b><small id="priceNote">Tarif indicatif à confirmer</small></div><strong id="salePrice">À configurer</strong></div>
+  <button class="btn" style="width:100%" onclick="addSelectedToCart()">Ajouter au panier</button>
+  <p style="font-size:11px;color:#8794a8;line-height:1.5">Vérifie l'ID et la région avant toute commande. Cette maquette ne valide pas l'identifiant auprès du jeu et ne livre aucun crédit.</p>
+ </div>
+</div>
+
+<!-- Panier -->
+<div class="modal-bg hidden" id="cartModal">
+ <div class="modal">
+  <div class="modal-head"><h2>Ton panier</h2><button class="close" onclick="closeCart()">×</button></div>
+  <div id="cartList"></div>
+  <div class="total"><span>Total</span><span id="cartTotal">0 HTG</span></div>
+  <button class="btn" style="width:100%" onclick="prepareOrder()">Préparer la commande</button>
+  <p style="font-size:11px;color:#8794a8">Le catalogue peut être chargé depuis Flexshop. Aucun paiement ni envoi de recharge ne sont activés dans cette version.</p>
+ </div>
+</div>
+
+<!-- Chatbot FAQ -->
+<button class="btn chat-launch" onclick="toggleChat()" aria-label="Ouvrir le chat">💬</button>
+<div class="chatbox hidden" id="chatBox">
+ <div class="chathead"><span>TOPUP Assistant 🤖</span><button onclick="toggleChat()" style="background:transparent;color:white;font-size:20px;padding:0">×</button></div>
+ <div class="chatbody" id="chatBody"><div class="msg">Salut ! Je suis l'assistant TOPUP-STORE. Pose-moi une question sur les recharges, l'ID joueur ou les commandes.</div></div>
+ <div class="chatinput"><input class="field" id="chatInput" placeholder="Écris ta question..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">➤</button></div>
+</div>
+
+<script>
+const SELLER_MARGIN = 15;
+let games = [];
+let authMode="login", selectedGame=null, cart=[];
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat("fr-FR").format(Math.round(n))+" HTG";
+function salePrice(cost){return cost==null?null:Math.ceil(cost*(1+SELLER_MARGIN/100)/5)*5}
+function iconFor(title){
+ const t=String(title||"").toLowerCase();
+ if(t.includes("free fire"))return "🔥";
+ if(t.includes("pubg"))return "🎯";
+ if(t.includes("blood strike"))return "💥";
+ if(t.includes("mobile legends"))return "⚔️";
+ if(t.includes("apple"))return "🍎";
+ if(t.includes("playstation"))return "🎮";
+ if(t.includes("roblox"))return "🧱";
+ if(t.includes("netflix"))return "🎬";
+ return "🎁";
+}
+function mapProduct(p){
+ const variants=Array.isArray(p.variants)&&p.variants.length?p.variants:[{id:null,name:p.title,price_htg:p.price_htg,available:p.available}];
+ return {id:p.id,name:p.title,icon:iconFor(p.title),desc:p.category||"Produit numérique",image:p.image_url||"",available:p.available!==false,packs:variants.filter(v=>v.available!==false).map(v=>({id:v.id||null,name:v.name||p.title,cost:Number(v.price_htg??p.price_htg)})).filter(v=>Number.isFinite(v.cost))};
+}
+async function loadCatalog(){
+ const status=$("catalogStatus");
+ try{
+  const r=await fetch("/api/catalog",{headers:{"Accept":"application/json"}});
+  const data=await r.json();
+  if(!r.ok||data.success!==true)throw new Error(data.error||"Le fournisseur n'a pas renvoyé le catalogue.");
+  games=(data.products||[]).map(mapProduct).filter(g=>g.available&&g.packs.length);
+  renderGames();
+  status.textContent=games.length?`${games.length} produits disponibles · Prix fournisseur actualisés depuis Flexshop`:"Aucun produit activé pour ton compte partenaire Flexshop.";
+ }catch(e){
+  games=[];renderGames();
+  status.textContent="Catalogue Flexshop non connecté : "+e.message+". Vérifie le serveur et la clé API.";
+ }
+}
+function renderGames(){
+ const q=$("gameSearch").value.toLowerCase();
+ const list=games.filter(g=>(g.name+" "+g.desc).toLowerCase().includes(q));
+ $("gamesGrid").innerHTML=list.map(g=>`<button class="game" onclick="openGame('${String(g.id).replace(/'/g,"&#39;")}')"><div class="game-logo">${g.icon}</div><h3>${escapeHtml(g.name)}</h3><p>${escapeHtml(g.desc)}</p><span class="btn">Voir les packs →</span></button>`).join("");
+ if(!list.length && $("catalogStatus").textContent.startsWith("Catalogue Flexshop"))return;
+ if(!list.length)$("gamesGrid").innerHTML='<p style="color:#71809a">Aucun produit ne correspond à ta recherche.</p>';
+}
+function setAuthMode(mode){
+ authMode=mode;
+ $("authTitle").textContent=mode==="login"?"Connecte-toi":"Créer un compte";
+ $("authSub").textContent=mode==="login"?"Connecte-toi pour accéder aux recharges et aux offres de la boutique.":"Inscris-toi pour ouvrir ton espace TOPUP-STORE.";
+ $("fullName").classList.toggle("hidden",mode!=="register");
+ $("fullName").required=mode==="register";
+ $("authSubmit").textContent=mode==="login"?"Connexion":"Inscription";
+ $("authSwitch").innerHTML=mode==="login"?'Pas encore de compte ? <button class="linkbtn" type="button" onclick="setAuthMode(&quot;register&quot;)">Inscription</button>':'Déjà un compte ? <button class="linkbtn" type="button" onclick="setAuthMode(&quot;login&quot;)">Connexion</button>';
+ $("authError").textContent="";
+}
+$("authForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const email=$("email").value.trim(),password=$("password").value,name=$("fullName").value.trim();
+ if(!email||!password||(authMode==="register"&&!name)){ $("authError").textContent="Remplis tous les champs.";return; }
+ // Démo d'interface seulement : aucune authentification réelle.
+ sessionStorage.setItem("topup_demo_name",authMode==="register"?name:email.split("@")[0]);
+ $("authScreen").classList.add("hidden");
+ $("userLabel").textContent="Bonjour, "+sessionStorage.getItem("topup_demo_name");
+});
+function logout(){sessionStorage.removeItem("topup_demo_name");$("authScreen").classList.remove("hidden");$("password").value="";setAuthMode("login")}
+function openGame(id){
+ selectedGame=games.find(g=>g.id===id);if(!selectedGame)return;
+ $("modalTitle").textContent=selectedGame.name;$("modalGameName").textContent=selectedGame.name;$("modalIcon").textContent=selectedGame.icon;
+ $("playerId").value="";$("serverId").value="";
+ $("packSelect").innerHTML=selectedGame.packs.map((p,i)=>`<option value="${i}">${escapeHtml(p.name)}</option>`).join("");
+ $("gameModal").classList.remove("hidden");updatePackPrice();
+}
+function closeGame(){$("gameModal").classList.add("hidden")}
+function updatePackPrice(){
+ if(!selectedGame)return;
+ const p=selectedGame.packs[Number($("packSelect").value)];
+ const price=salePrice(p.cost);
+ $("salePrice").textContent=price===null?"Indisponible":money(price);
+ $("priceNote").textContent=`Prix fournisseur ${money(p.cost)} + marge ${SELLER_MARGIN}%`;
+}
+function addSelectedToCart(){
+ const player=$("playerId").value.trim();
+ if(!player){alert("Entre l'ID du joueur.");return}
+ const pack=selectedGame.packs[Number($("packSelect").value)],price=salePrice(pack.cost);
+ if(price===null){alert("Ce pack n'a pas de prix disponible.");return}
+ cart.push({productId:selectedGame.id,variantId:pack.id,game:selectedGame.name,pack:pack.name,player,server:$("serverId").value.trim(),price});
+ updateCart();closeGame();openCart();
+}
+function updateCart(){
+ $("cartCount").textContent=cart.length;
+ $("cartList").innerHTML=cart.length?cart.map((x,i)=>`<div class="cartrow"><div><b>${escapeHtml(x.game)} — ${escapeHtml(x.pack)}</b><br><span style="color:#71809a">ID : ${escapeHtml(x.player)} ${x.server?"· "+escapeHtml(x.server):""}</span></div><div style="text-align:right"><b>${money(x.price)}</b><br><button class="linkbtn" onclick="removeCart(${i})">Retirer</button></div></div>`).join(""):'<p style="color:#71809a">Ton panier est vide.</p>';
+ $("cartTotal").textContent=money(cart.reduce((s,x)=>s+x.price,0));
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function removeCart(i){cart.splice(i,1);updateCart()}
+function openCart(){$("cartModal").classList.remove("hidden");updateCart()}
+function closeCart(){$("cartModal").classList.add("hidden")}
+function prepareOrder(){
+ if(!cart.length){alert("Ton panier est vide.");return}
+ alert("Le catalogue Flexshop est connecté si les produits apparaissent. Le paiement n'est pas encore connecté : aucune commande ne sera envoyée à Flexshop et aucun diamant ne sera livré. Il faut d'abord intégrer un paiement confirmé côté serveur.");
+}
+function toggleChat(){$("chatBox").classList.toggle("hidden")}
+function addMessage(text,me=false){const d=document.createElement("div");d.className="msg"+(me?" me":"");d.textContent=text;$("chatBody").appendChild(d);$("chatBody").scrollTop=$("chatBody").scrollHeight}
+function sendChat(){
+ const q=$("chatInput").value.trim();if(!q)return;addMessage(q,true);$("chatInput").value="";
+ const t=q.toLowerCase();let a="Je peux t'aider à choisir un produit, retrouver ton ID joueur ou comprendre le suivi des commandes. Le support humain doit être configuré par TOPUP-STORE.";
+ if(t.includes("id")||t.includes("identifiant"))a="L'ID joueur est affiché dans ton profil de jeu. Copie l'ID exact et ne communique jamais ton mot de passe.";
+ else if(t.includes("payer")||t.includes("paiement")||t.includes("moncash")||t.includes("natcash"))a="Le paiement n'est pas encore activé. N'envoie pas d'argent avant que le moyen de paiement officiel soit configuré et testé.";
+ else if(t.includes("livr")||t.includes("reçu")||t.includes("commande"))a="Le catalogue Flexshop peut afficher les produits et prix disponibles. La livraison automatique sera activée uniquement après intégration d'un paiement vérifié.";
+ else if(t.includes("prix")||t.includes("tarif"))a="Les prix affichés viennent du catalogue partenaire Flexshop, avec une marge de démonstration de 15 % ajoutée par TOPUP-STORE.";
+ else if(t.includes("bonjour")||t.includes("salut"))a="Bonjour ! Bienvenue sur TOPUP-STORE. Quel produit souhaites-tu consulter ?";
+ setTimeout(()=>addMessage(a),250);
+}
+renderGames();updateCart();setAuthMode("login");loadCatalog();
+</script>
+</body>
+</html>
